@@ -5,6 +5,7 @@ plugins {
 }
 
 repositories {
+    maven { url = 'https://maven.coolerpromc.com/releases/' }
     maven {
         name = "Illusive Soulworks maven"
         url = "https://maven.theillusivec4.top/"
@@ -55,7 +56,14 @@ neoForge {
     }
 }
 
+// ModDevGradle has no built-in localRuntime, so declare one. Runtime-only in dev, never published.
+configurations {
+    localRuntime
+    runtimeClasspath.extendsFrom localRuntime
+}
+
 dependencies {
+    localRuntime("com.coolerpromc.mctest:mctest-neoforge-${minecraft_version}:${mctest_version}") { transitive = false }
     compileOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}:api"
 //    runtimeOnly "top.theillusivec4.curios:curios-neoforge:${curios_version}"
 

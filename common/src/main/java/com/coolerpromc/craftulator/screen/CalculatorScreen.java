@@ -14,7 +14,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.InputWithModifiers;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -118,22 +118,22 @@ public class CalculatorScreen extends Screen {
             soundManager.stop(this.activeTone);
         }
 
-        SoundInstance instance = SimpleSoundInstance.forUI(tone.get(), 1.0F, TONE_VOLUME);
+        SoundInstance instance = SimpleSoundInstance.forUI(tone.holder(), 1.0F, TONE_VOLUME);
         this.activeTone = instance;
         soundManager.play(instance);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(graphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
         int left = (this.width - GUI_WIDTH) / 2;
         int top = (this.height - GUI_HEIGHT) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, left, top, 0, 0, GUI_WIDTH, GUI_HEIGHT, GUI_WIDTH, GUI_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, left, top, 0, 0, GUI_WIDTH, GUI_HEIGHT, GUI_WIDTH, GUI_HEIGHT);
 
         String operationHint = pendingOperator == null ? Component.translatable("gui.craftulator.ready").getString() : formatValue(accumulator) + " " + operatorGlyph(pendingOperator);
         graphics.text(this.font, operationHint, left + 22, top + 20, DISPLAY_HINT_TEXT, false);
@@ -142,7 +142,7 @@ public class CalculatorScreen extends Screen {
         int displayX = left + 156 - this.font.width(visibleDisplay);
         graphics.text(this.font, visibleDisplay, displayX, top + 39, DISPLAY_TEXT, false);
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(graphics);
     }
 
     private String fitDisplay(String value, int availableWidth) {
@@ -449,7 +449,7 @@ public class CalculatorScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             if (this.isHovered()) {
                 graphics.fill(this.getX(), this.getY(), this.getRight(), this.getBottom(), 0x45FFFFFF);
             }
@@ -497,7 +497,7 @@ public class CalculatorScreen extends Screen {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             int x = this.getX();
             int y = this.getY();
             int right = this.getRight();
